@@ -10,10 +10,12 @@ public class LoadingScreenManager : MonoBehaviour
     public Slider loadingBar;
     public TMP_Text loadingPercentage;
 
-    public void LoadScene(string sceneName)
-    {
-        StartCoroutine(LoadSceneAsync(sceneName));
-    }
+   public void LoadScene(string sceneName)
+{
+    Debug.Log("Loading button clicked! Scene: " + sceneName);
+
+    StartCoroutine(LoadSceneAsync(sceneName));
+}
 
     IEnumerator LoadSceneAsync(string sceneName)
     {
