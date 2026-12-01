@@ -640,7 +640,7 @@ MonoBehaviour:
   lateLatchingDebug: 0
   optimizeMultiviewRenderRegions: 0
   m_multiviewRenderRegionsOptimizationMode: 0
-  m_hasMigratedMultiviewRenderRegions: 0
+  m_hasMigratedMultiviewRenderRegions: 1
   spacewarpMotionVectorTextureFormat: 0
 --- !u!114 &2478886211622122278
 MonoBehaviour:
@@ -956,25 +956,25 @@ MonoBehaviour:
   m_Name: Android
   m_EditorClassIdentifier: Unity.XR.OpenXR::UnityEngine.XR.OpenXR.OpenXRSettings
   features:
-  - {fileID: -6127019223923589310}
-  - {fileID: 1624528809754945492}
-  - {fileID: 3141710343965677127}
-  - {fileID: 2080652954957836148}
-  - {fileID: -8449594678068846847}
-  - {fileID: -2915228396104644557}
-  - {fileID: 1680773961439902593}
-  - {fileID: 7959649334244040600}
-  - {fileID: -7902943790281424934}
-  - {fileID: -2976075683281662401}
-  - {fileID: -2361796923869318033}
   - {fileID: 6140017481889932652}
+  - {fileID: -220299245131205485}
+  - {fileID: -8449594678068846847}
+  - {fileID: -2361796923869318033}
+  - {fileID: -7902943790281424934}
+  - {fileID: 8663455183745973791}
+  - {fileID: -335006320103389338}
   - {fileID: 7667696438928057349}
   - {fileID: -4598763191065077976}
-  - {fileID: 6969701098010816832}
-  - {fileID: -335006320103389338}
-  - {fileID: 8663455183745973791}
+  - {fileID: 2080652954957836148}
   - {fileID: -670029923383873413}
-  - {fileID: -220299245131205485}
+  - {fileID: -2976075683281662401}
+  - {fileID: 7959649334244040600}
+  - {fileID: 3141710343965677127}
+  - {fileID: 1624528809754945492}
+  - {fileID: 1680773961439902593}
+  - {fileID: -2915228396104644557}
+  - {fileID: -6127019223923589310}
+  - {fileID: 6969701098010816832}
   customLoaderName: 
   m_renderMode: 1
   m_latencyOptimization: 0
@@ -987,7 +987,7 @@ MonoBehaviour:
   m_symmetricProjection: 0
   m_optimizeMultiviewRenderRegions: 0
   m_multiviewRenderRegionsOptimizationMode: 0
-  m_hasMigratedMultiviewRenderRegionSetting: 0
+  m_hasMigratedMultiviewRenderRegionSetting: 1
   m_foveatedRenderingApi: 0
   m_useOpenXRPredictedTime: 0
 --- !u!114 &8659969863760397534
@@ -1016,7 +1016,7 @@ MonoBehaviour:
   m_symmetricProjection: 0
   m_optimizeMultiviewRenderRegions: 0
   m_multiviewRenderRegionsOptimizationMode: 0
-  m_hasMigratedMultiviewRenderRegionSetting: 0
+  m_hasMigratedMultiviewRenderRegionSetting: 1
   m_foveatedRenderingApi: 0
   m_useOpenXRPredictedTime: 0
 --- !u!114 &8663455183745973791

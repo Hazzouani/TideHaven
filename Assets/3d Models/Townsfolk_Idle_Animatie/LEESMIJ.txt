@@ -1,0 +1,36 @@
+Townsfolk – Idle animatie
+=========================
+
+Wat zit erin
+- Townsfolk_Idle.blend   alle 12 personages met skelet + idle-animatie
+                         Scene "Idle Lineup": alle 12 op een rij, effen achtergrond,
+                         neutrale studiolampen, 2 camera's (hele rij / close-up)
+                         Scene "Townsfolk Showcase": je originele scene, beweegt nu ook
+- Unity_FBX/<Naam>_Idle.fbx   1 bestand per personage (mesh + skelet + animatie)
+
+Animatie
+- 60 fps, 480 frames = 8 seconden, naadloze loop (frame 481 = frame 1)
+- Ademhaling (borst + schouders, plus blendshape "Breathe"), gewicht verplaatsen
+  van voet naar voet, knipperen (blendshape "Blink", ook een dubbele knipper),
+  rustige hoofdbewegingen, kleine hand- en vingerbewegingen
+- Voeten staan vast (gemeten afwijking < 0,01 mm), geen camerabeweging
+- Ieder personage beweegt net iets anders (andere timing), zodat een groep
+  niet synchroon beweegt
+
+Skelet (Unity-namen)
+Root > Hips > Spine > Chest > Neck > Head
+Shoulder / UpperArm / LowerArm / Hand / Thumb, Index, Middle, Ring, Little (.L en .R)
+UpperLeg / LowerLeg / Foot / Toes (.L en .R)
+
+In Unity
+1. Sleep de FBX in je Assets-map.
+2. Tab "Rig": Animation Type = Humanoid, Avatar = Create From This Model, Apply.
+   (De automatische koppeling herkent de botnamen. Klopt iets niet: Configure...)
+3. Tab "Animation": kies de clip, zet Loop Time aan (en Loop Pose).
+   Root Transform Rotation/Position: "Bake Into Pose", Based Upon = Original.
+4. Knipperen en ademhalen zitten als blendshape-animatie in de clip. Bij Humanoid
+   werken blendshapes gewoon mee.
+5. Wil je de animatie op een ander humanoid model zetten (retargeten)? Dat gaat via
+   het Humanoid-avatar systeem. De blendshapes gaan dan niet mee, de botten wel.
+
+Tip: in Unity schaal 1 = 1 meter, de personages zijn ongeveer 1,6–1,9 m lang.
