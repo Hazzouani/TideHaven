@@ -1,34 +1,45 @@
-
-using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.SceneManagement;
-using TMPro;
 using System.Collections;
+using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class LoadingScreenManager : MonoBehaviour
 {
     public Slider loadingBar;
     public TMP_Text loadingPercentage;
+    public float loadingTime = 4f;
 
-   public void LoadScene(string sceneName)
-{
-    Debug.Log("Loading button clicked! Scene: " + sceneName);
+    private bool isLoading = false;
 
-    StartCoroutine(LoadSceneAsync(sceneName));
-}
-
-    IEnumerator LoadSceneAsync(string sceneName)
+    public void LoadScene(string sceneName)
     {
-        AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
+        if (isLoading) return; // voorkomt dubbel klikken
 
-        while (!operation.isDone)
+        Debug.Log("Loading button clicked! Scene: " + sceneName);
+        StartCoroutine(FakeLoading(sceneName));
+    }
+
+    IEnumerator FakeLoading(string sceneName)
+    {
+        isLoading = true;
+        float timer = 0f;
+
+        while (timer < loadingTime)
         {
-            float progress = Mathf.Clamp01(operation.progress / 0.9f);
+            timer += Time.deltaTime;
+            float progress = Mathf.Clamp01(timer / loadingTime);
 
-            loadingBar.value = progress * 100;
-            loadingPercentage.text = Mathf.RoundToInt(progress * 100) + "%";
+            loadingBar.value = Mathf.Lerp(loadingBar.minValue, loadingBar.maxValue, progress);
+            loadingPercentage.text = Mathf.FloorToInt(progress * 100) + "%";
 
             yield return null;
         }
+
+        isLoading = false;
+
+        // Leeg gelaten? Dan blijft het alleen een fake loading screen
+        if (!string.IsNullOrEmpty(sceneName))
+            SceneManager.LoadScene(sceneName);
     }
 }
