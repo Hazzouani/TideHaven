@@ -292,6 +292,15 @@ public class FishingCaster : MonoBehaviour
         Current = State.Landed;
     }
 
+    /// <summary>Stops whatever the rod is doing (reels the line in instantly, puts the rod back in its normal pose).
+    /// Used when the player gets into a boat.</summary>
+    public void Cancel()
+    {
+        if (Current != State.Idle) ResetLine();
+        if (poseOwner != null) { rodAngle = 0f; swingT = -1f; ApplyRodPose(); poseOwner = null; }
+        if (powerBar != null) powerBar.SetActive(false);
+    }
+
     void ResetLine()
     {
         if (bobber != null) Destroy(bobber.gameObject);

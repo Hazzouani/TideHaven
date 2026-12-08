@@ -2,9 +2,29 @@ using UnityEngine;
 using UnityEngine.Events;
 
 /// <summary>
+/// Implement this on a component next to an Interactable to react when the player presses E on it
+/// (used by NpcDialogue and Boat). Called directly, so it never depends on event listeners.
+/// </summary>
+public interface IInteractHandler
+{
+    void OnInteract();
+}
+
+/// <summary>
+/// Optional: implement this next to an Interactable to decide when it can be used
+/// and to change its prompt (e.g. a boat says "take the helm" when you stand on it).
+/// </summary>
+public interface IInteractPrompt
+{
+    bool CanInteract();
+    /// <summary>Return null to keep the normal prompt.</summary>
+    string PromptOverride();
+}
+
+/// <summary>
 /// Put this on anything the player can interact with (E key).
 /// Needs a Collider on this object or a child so the PlayerInteractor raycast can hit it.
-/// The actual interaction (dialogue, shop, ...) is hooked into OnInteract later.
+/// What happens on E: every IInteractHandler on this object (dialogue, boat, ...) plus anything hooked into OnInteract.
 /// </summary>
 public class Interactable : MonoBehaviour
 {
@@ -17,11 +37,35 @@ public class Interactable : MonoBehaviour
     [Tooltip("Called when the player presses E while looking at this object.")]
     public UnityEvent OnInteract = new UnityEvent();
 
-    public string PromptText => promptFormat.Replace("{name}", npcName);
+    public string PromptText
+    {
+        get
+        {
+            foreach (var p in GetComponents<IInteractPrompt>())
+            {
+                string o = p.PromptOverride();
+                if (!string.IsNullOrEmpty(o)) return o.Replace("{name}", npcName);
+            }
+            return promptFormat.Replace("{name}", npcName);
+        }
+    }
+
+    /// <summary>False when something on this object says it can't be used right now.</summary>
+    public bool CanInteract
+    {
+        get
+        {
+            foreach (var p in GetComponents<IInteractPrompt>())
+                if (!p.CanInteract()) return false;
+            return true;
+        }
+    }
 
     public void Interact()
     {
         Debug.Log($"Interacting with {npcName}", this);
+        foreach (var handler in GetComponents<IInteractHandler>())
+            handler.OnInteract();
         OnInteract?.Invoke();
     }
 }
