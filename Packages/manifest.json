@@ -1,6 +1,5 @@
 {
   "dependencies": {
-    "com.coplaydev.unity-mcp": "file:/Users/z/Downloads/unity-mcp-10.3.0/MCPForUnity",
     "com.unity.ai.assistant": "2.21.0-pre.2",
     "com.unity.ai.inference": "2.6.1",
     "com.unity.collab-proxy": "2.13.6",
@@ -9,9 +8,9 @@
     "com.unity.inputsystem": "1.20.1",
     "com.unity.render-pipelines.universal": "17.6.0",
     "com.unity.ugui": "2.6.0",
-    "com.unity.xr.interaction.toolkit": "3.0.11",
-    "com.unity.xr.management": "4.5.4",
-    "com.unity.xr.openxr": "1.16.1",
+    "com.unity.xr.interaction.toolkit": "3.6.1",
+    "com.unity.xr.management": "4.7.0",
+    "com.unity.xr.openxr": "1.18.0",
     "com.unity.modules.accessibility": "1.0.0",
     "com.unity.modules.adaptiveperformance": "1.0.0",
     "com.unity.modules.ai": "1.0.0",
