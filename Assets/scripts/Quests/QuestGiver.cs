@@ -7,7 +7,7 @@ using UnityEngine;
 ///  - says reminderLine while the quest is still running, thanksLine when it finishes here.
 /// After that the NPC just uses its normal NpcLines again.
 /// </summary>
-public class QuestGiver : MonoBehaviour
+public class QuestGiver : MonoBehaviour, ITalkOverride
 {
     [Tooltip("Id used by TalkToNpc objectives (targetId), e.g. \"rafi\".")]
     public string npcId = "npc";

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
@@ -98,6 +99,34 @@ public class Inventory : MonoBehaviour
         item.Hide();
         RefreshAll();
         return true;
+    }
+
+    /// <summary>Every item in the hotbar and the inventory (stacks count each item).</summary>
+    public IEnumerable<PickupItem> AllItems()
+    {
+        if (allSlots == null) yield break;
+        foreach (Slot slot in allSlots)
+            foreach (PickupItem item in slot.items)
+                yield return item;
+    }
+
+    /// <summary>Takes every item that matches out of the inventory and returns them (e.g. selling fish).</summary>
+    public List<PickupItem> RemoveItems(System.Predicate<PickupItem> match)
+    {
+        var removed = new List<PickupItem>();
+        foreach (Slot slot in allSlots)
+        {
+            for (int i = slot.items.Count - 1; i >= 0; i--)
+            {
+                PickupItem item = slot.items[i];
+                if (!match(item)) continue;
+                if (hand.Held == item) hand.Empty();
+                slot.items.RemoveAt(i);
+                removed.Add(item);
+            }
+        }
+        if (removed.Count > 0) RefreshAll();
+        return removed;
     }
 
     /// <summary>A slot that already has this kind of item (only for stackable items).</summary>

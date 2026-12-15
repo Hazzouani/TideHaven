@@ -1,6 +1,15 @@
 using UnityEngine;
 
 /// <summary>
+/// Something on an NPC that can say something else than the normal lines (a quest, selling fish...).
+/// Return null to let the next one (or the normal lines) talk.
+/// </summary>
+public interface ITalkOverride
+{
+    string OnTalk();
+}
+
+/// <summary>
 /// Put this next to an Interactable. Pressing E shows the NPC's next line in the DialogueUI.
 /// Pressing E while the text is still typing finishes it right away.
 /// </summary>
@@ -10,14 +19,14 @@ public class NpcDialogue : MonoBehaviour, IInteractHandler
     public NpcLines lines;
 
     Interactable interactable;
-    QuestGiver questGiver;
+    ITalkOverride[] overrides;
     bool greeted;
     int next;
 
     void Awake()
     {
         interactable = GetComponent<Interactable>();
-        questGiver = GetComponent<QuestGiver>();
+        overrides = GetComponents<ITalkOverride>();
     }
 
     void IInteractHandler.OnInteract()
@@ -36,8 +45,13 @@ public class NpcDialogue : MonoBehaviour, IInteractHandler
             return;
         }
 
-        // A quest line (offer / reminder / thanks) goes before the normal lines.
-        string line = questGiver != null ? questGiver.OnTalk() : null;
+        // A special line (quest offer / thanks, selling fish to Bo...) goes before the normal lines.
+        string line = null;
+        foreach (ITalkOverride o in overrides)
+        {
+            line = o.OnTalk();
+            if (!string.IsNullOrEmpty(line)) break;
+        }
         if (string.IsNullOrEmpty(line)) line = NextLine();
         if (string.IsNullOrEmpty(line)) return;
         DialogueUI.Instance.Show(interactable.npcName, line, lines.nameColor, lines.voicePitch, transform);

@@ -212,6 +212,14 @@ public class QuestManager : MonoBehaviour
     void GiveRewards(QuestData quest)
     {
         if (quest.rewardCoins == 0 && quest.rewardXp == 0) return;
+
+        // coins go in Melih's Wallet (the one you spend at the shops), XP stays in PlayerStats
+        if (Wallet.instance != null)
+        {
+            Wallet.instance.AddCoins(quest.rewardCoins);
+            if (PlayerStats.Instance != null) PlayerStats.Instance.AddXp(quest.rewardXp);
+            return;
+        }
         if (PlayerStats.Instance == null)
         {
             Debug.LogWarning("Geen PlayerStats in de scene, dus de beloning kan nergens heen. Zet PlayerStats op hetzelfde object als de QuestManager.", this);

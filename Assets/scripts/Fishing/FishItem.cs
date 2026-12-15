@@ -9,6 +9,8 @@ public class FishItem : MonoBehaviour
     public FishSpecies species;
     public FishRarity rarity;
     public float weightKg;
+    [Tooltip("Coins Bo pays for this fish (set when it is caught).")]
+    public int value;
 
     /// <summary>Length of a fish item in the world / in your hand (m).</summary>
     public const float ItemLength = 0.45f;
@@ -113,6 +115,7 @@ public class FishItem : MonoBehaviour
 
         var fish = root.AddComponent<FishItem>();
         fish.species = c.Species; fish.rarity = c.Rarity; fish.weightKg = c.WeightKg;
+        fish.value = Wallet.instance != null ? Wallet.instance.CatchValue(c) : 0;
 
         root.SetActive(true);       // PickupItem.Awake: remembers this spot and works out the grip
         return item;
