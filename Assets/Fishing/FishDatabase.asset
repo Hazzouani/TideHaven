@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32538d31153bd4d5aacef9e7b616bca8, type: 3}
+  m_Name: FishDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::FishDatabase
+  species:
+  - {fileID: 11400000, guid: 1073910aea3ac4db481bfa4d55efb7ae, type: 2}
+  - {fileID: 11400000, guid: e461e61dc04524584824c63161453f99, type: 2}
+  - {fileID: 11400000, guid: 4b91bc7d1ae3b439285a50ab6d1cb672, type: 2}
+  - {fileID: 11400000, guid: ff9a4e3ab90894e12aae64da4544335a, type: 2}
+  - {fileID: 11400000, guid: 29409a08f5cab47d080fef11252955e5, type: 2}
+  - {fileID: 11400000, guid: 0a33bc6c07a0242239ecfeb9746a36c0, type: 2}
+  - {fileID: 11400000, guid: 855f3d261fd7048e8af7170d95b8b22e, type: 2}
+  - {fileID: 11400000, guid: f87e340a1a9a142b99fdb28d7e9c0c7c, type: 2}
+  - {fileID: 11400000, guid: 17e97ce1cc1074d05b4db396c830ee86, type: 2}
+  - {fileID: 11400000, guid: f2f3961d3a2744e34b264240a2b6b4cf, type: 2}
+  - {fileID: 11400000, guid: a9eb37dbf45064160b9ccc9ed34c31da, type: 2}
+  - {fileID: 11400000, guid: 3a42da344300d4a80ac0c8856e31f0ae, type: 2}
+  - {fileID: 11400000, guid: f42ef8138e81d4e2aa46e34ee0ea724f, type: 2}
+  - {fileID: 11400000, guid: 9ace154a9af184dd888fa60cb8a8de7e, type: 2}
+  - {fileID: 11400000, guid: 3572775edde2349b9b3cca8cee998049, type: 2}
+  - {fileID: 11400000, guid: 5b0ff2812b559473d8ae021a2ddef60f, type: 2}
+  - {fileID: 11400000, guid: ddc8a5b0cf56647398e76b42ff5e6cd8, type: 2}
+  - {fileID: 11400000, guid: ec255d27dd47c40bea31550a8b0f3ce5, type: 2}
+  - {fileID: 11400000, guid: 019f887a4507a4e70989674c95b5b6ec, type: 2}
+  - {fileID: 11400000, guid: d30decafe25a941fd9ac2e23556a32d5, type: 2}
+  - {fileID: 11400000, guid: 1c5a58556cf1b4fa48d51e0d7f4a2105, type: 2}
+  - {fileID: 11400000, guid: 2a793b883f35e401f8d0e2ec80e2382f, type: 2}
+  - {fileID: 11400000, guid: 0fca056f005b14559969598147314f94, type: 2}
+  - {fileID: 11400000, guid: d246a7d329d4f4af5bade271071e43a0, type: 2}
+  - {fileID: 11400000, guid: bc0bed357d6ba494498cc609746f298c, type: 2}
+  - {fileID: 11400000, guid: dec317ae1bbd84ecdb878fff516707dd, type: 2}
+  - {fileID: 11400000, guid: ca05f1d74027f4ded835c4a481fe7782, type: 2}
+  - {fileID: 11400000, guid: 0811883faba28407c90b6a05b7f9a8d7, type: 2}
+  - {fileID: 11400000, guid: 4f2abfa46832741bf945c8bfa49301b6, type: 2}
+  - {fileID: 11400000, guid: b5c797a0bbf1546c8b0ef5e07d7b8fc4, type: 2}
+  - {fileID: 11400000, guid: 43f06733da28e4ff181cebb2759a7768, type: 2}
+  - {fileID: 11400000, guid: d70855abbc73842729396dd19757d8be, type: 2}
+  - {fileID: 11400000, guid: 9889e85f401db4c289b0d9fce2a849ef, type: 2}
+  - {fileID: 11400000, guid: 4dc3b3d8e988b4340aaf5a7b9a6f5adc, type: 2}
+  rarityWeights:
+  - 50
+  - 25
+  - 13
+  - 7
+  - 3.5
+  - 1.2
+  - 0.3

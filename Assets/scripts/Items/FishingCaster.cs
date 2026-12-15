@@ -76,6 +76,16 @@ public class FishingCaster : MonoBehaviour
     public Transform Bobber { get { return bobber; } }
     /// <summary>Current tilt of the rod relative to its normal holding pose (negative = back).</summary>
     public float RodAngle { get { return rodAngle; } }
+    /// <summary>True while the bobber floats on water (fish can bite).</summary>
+    public bool OnWater { get { return Current == State.Landed && onWater && bobber != null; } }
+
+    [Header("Hooks for FishCatcher")]
+    [Tooltip("How far the bobber is pulled under (m). Set by FishCatcher on a bite.")]
+    public float bobberDip;
+    [Tooltip("Extra rod angle (degrees, tip pulled forward/down). Set by FishCatcher on a bite.")]
+    public float rodPull;
+    /// <summary>Called on a left click while the bobber is out. Return true to use the click yourself (e.g. to hook a fish) instead of reeling in.</summary>
+    public System.Func<bool> clickOverride;
 
     Transform bobber;
     LineRenderer line;
@@ -125,7 +135,7 @@ public class FishingCaster : MonoBehaviour
                 break;
             case State.Landed:
             case State.Flying:
-                if (Input.GetMouseButtonDown(0)) StartReel();
+                if (Input.GetMouseButtonDown(0) && (clickOverride == null || !clickOverride())) StartReel();
                 break;
         }
         Tick(Time.deltaTime);
@@ -199,7 +209,7 @@ public class FishingCaster : MonoBehaviour
                 break;
             }
             case State.Landed:
-                if (onWater) bobber.position = landedPos + Vector3.up * Mathf.Sin(Time.time * bobSpeed) * bobHeight;
+                if (onWater) bobber.position = landedPos + Vector3.up * (Mathf.Sin(Time.time * bobSpeed) * bobHeight - bobberDip);
                 break;
             case State.Reeling:
             {
@@ -253,7 +263,7 @@ public class FishingCaster : MonoBehaviour
     {
         if (poseOwner == null) return;
         // rotate around the grip (socket origin) about the socket's sideways axis; negative = tip goes back
-        Quaternion tilt = Quaternion.AngleAxis(-rodAngle, Vector3.left);
+        Quaternion tilt = Quaternion.AngleAxis(-(rodAngle + rodPull), Vector3.left);
         poseOwner.transform.localRotation = tilt * holdRot;
         poseOwner.transform.localPosition = tilt * holdPos;
     }
