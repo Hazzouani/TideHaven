@@ -11,6 +11,12 @@ public class PickupItem : MonoBehaviour
 {
     public string itemName = "Item";
 
+    [Header("Inventory")]
+    [Tooltip("Picture shown in the inventory slot.")]
+    public Sprite icon;
+    [Tooltip("Can more of these go in one slot? (fishing rods: no)")]
+    public bool stackable = false;
+
     [Header("How it is held (relative to the camera)")]
     [Tooltip("Degrees the tip points up from straight ahead.")]
     public float holdPitch = 28f;
@@ -142,6 +148,14 @@ public class PickupItem : MonoBehaviour
 
     void OnInteracted()
     {
+        // with an inventory in the scene: it goes in there
+        if (Inventory.instance != null)
+        {
+            Inventory.instance.AddItem(this);
+            return;
+        }
+
+        // no inventory: straight into your hand (old behaviour)
         var hand = FindAnyObjectByType<PlayerHand>();
         if (hand != null) hand.PickUp(this);
         else Debug.LogWarning("No PlayerHand in the scene, can't pick up " + itemName, this);
@@ -149,6 +163,7 @@ public class PickupItem : MonoBehaviour
 
     public void AttachTo(Transform socket)
     {
+        gameObject.SetActive(true);
         IsHeld = true;
         foreach (var c in colliders) c.enabled = false;
         SetLayer(2); // Ignore Raycast, so it never blocks the interaction ray
@@ -167,8 +182,40 @@ public class PickupItem : MonoBehaviour
         transform.localPosition = -(transform.localRotation * Vector3.Scale(transform.localScale, gripLocal));
     }
 
+    /// <summary>Hides the item while it sits in the inventory.</summary>
+    public void Hide()
+    {
+        IsHeld = false;
+        gameObject.SetActive(false);
+    }
+
+    /// <summary>Puts the item on the ground at this spot, lying down and pointing away from the player.</summary>
+    public void DropAt(Vector3 groundPoint, Vector3 forward)
+    {
+        IsHeld = false;
+        gameObject.SetActive(true);
+        transform.SetParent(null, true);
+
+        // lie flat: tip points forward, reel hangs down
+        transform.rotation = Quaternion.LookRotation(forward, Vector3.up) * Quaternion.Inverse(shapeFrameLocal);
+        transform.position = groundPoint;
+
+        // move it so its middle is on the spot and its lowest point rests on the ground
+        Vector3[] points = GetWorldVertices();
+        if (points != null && points.Length > 0)
+        {
+            Bounds b = new Bounds(points[0], Vector3.zero);
+            foreach (Vector3 p in points) b.Encapsulate(p);
+            transform.position += groundPoint - new Vector3(b.center.x, b.min.y, b.center.z);
+        }
+
+        SetLayer(originLayer);
+        foreach (var c in colliders) c.enabled = true;
+    }
+
     public void ReturnToOrigin()
     {
+        gameObject.SetActive(true);
         IsHeld = false;
         transform.SetParent(originParent, false);
         transform.localPosition = originLocalPos;

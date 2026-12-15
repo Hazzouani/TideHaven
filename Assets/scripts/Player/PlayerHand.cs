@@ -38,8 +38,28 @@ public class PlayerHand : MonoBehaviour
         Held = null;
     }
 
+    // ---------- used by the Inventory ----------
+
+    /// <summary>Holds this item. The item you held before is hidden (it stays in the inventory).</summary>
+    public void Hold(PickupItem item)
+    {
+        if (item == Held) return;
+        if (Held != null) Held.Hide();
+        Held = item;
+        item.AttachTo(holdSocket);
+    }
+
+    /// <summary>Empty hands. The item you held is hidden (it stays in the inventory).</summary>
+    public void Empty()
+    {
+        if (Held != null) Held.Hide();
+        Held = null;
+    }
+
     void Update()
     {
+        if (Inventory.instance != null) return; // with an inventory, the Inventory handles Q
+
         if (Held != null && Input.GetKeyDown(putBackKey))
             PutBack();
     }
