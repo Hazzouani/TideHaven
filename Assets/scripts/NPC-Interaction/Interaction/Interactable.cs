@@ -41,6 +41,10 @@ public class Interactable : MonoBehaviour
     {
         get
         {
+            // not bought yet? then it shows the price
+            ShopItem shop = GetComponent<ShopItem>();
+            if (shop != null && !shop.owned) return shop.BuyPrompt(npcName);
+
             foreach (var p in GetComponents<IInteractPrompt>())
             {
                 string o = p.PromptOverride();
@@ -55,6 +59,10 @@ public class Interactable : MonoBehaviour
     {
         get
         {
+            // something for sale can always be looked at (to buy it)
+            ShopItem shop = GetComponent<ShopItem>();
+            if (shop != null && !shop.owned) return true;
+
             foreach (var p in GetComponents<IInteractPrompt>())
                 if (!p.CanInteract()) return false;
             return true;
@@ -64,6 +72,15 @@ public class Interactable : MonoBehaviour
     public void Interact()
     {
         Debug.Log($"Interacting with {npcName}", this);
+
+        // not bought yet: E buys it (use it with the next E)
+        ShopItem shop = GetComponent<ShopItem>();
+        if (shop != null && !shop.owned)
+        {
+            shop.Buy();
+            return;
+        }
+
         foreach (var handler in GetComponents<IInteractHandler>())
             handler.OnInteract();
         OnInteract?.Invoke();

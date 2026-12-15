@@ -16,8 +16,8 @@ MonoBehaviour:
   voicePitch: 1.15
   greeting: Oh, a customer! I'm Inez. Every rod on this island has passed through my hands.
   lines:
-  - That driftwood rod won't hold anything heavy. Come back when you have 250 coins.
-  - The Pearl Tide rod was made by the sea itself. Or so I tell people.
-  - Frost, fire, shadow... every rod has its own story. And its own price.
-  - The Celestial rod? Thirty thousand coins. Worth every star on it.
-  - A better rod casts further and lands bigger fish. Simple economics.
+  - Your first rod is on the house. The others you'll have to pay for, of course.
+  - Every tier lets rarer fish bite. Tier 2 costs 300 coins, Tier 7 costs 10,000.
+  - Sell your catch to Bo, then come back here. That's how this island works.
+  - Only the Tier 7 rod can land an Ultra Mythic. If you're very, very lucky.
+  - A better rod doesn't scare off the small fish. It just lets the big ones bite too.
