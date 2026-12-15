@@ -20,11 +20,13 @@ MonoBehaviour:
   - description: Catch fish
     type: 1
     targetId: 
+    fishId: 
     requiredAmount: 3
-  - description: Bring the fish to Rafi
-    type: 0
+  - description: Bring 3 fish to Rafi
+    type: 2
     targetId: rafi
-    requiredAmount: 1
+    fishId: 
+    requiredAmount: 3
   rewardCoins: 50
   rewardXp: 100
   startAutomatically: 0

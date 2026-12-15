@@ -5,7 +5,9 @@ using UnityEngine;
 public enum ObjectiveType
 {
     TalkToNpc,
-    CatchFish
+    CatchFish,
+    /// <summary>Hand fish from your inventory to an NPC (targetId = npc id, fishId = which fish, empty = any).</summary>
+    DeliverFish
 }
 
 /// <summary>Eén doel van een quest, bijv. "Vang vissen" (3x).</summary>
@@ -20,6 +22,8 @@ public class QuestObjective
     [Tooltip("Welke NPC of vis meetelt. Moet gelijk zijn aan het id op QuestNpc of FishCatchReporter.\nLeeg = elke NPC / elke vis telt.")]
     public string targetId = "";
 
+    [Tooltip("Only for DeliverFish: which fish (species name, e.g. \"Mackerel\"). Empty = any fish.")]
+    public string fishId = "";
     [Min(1)] public int requiredAmount = 1;
 }
 

@@ -84,14 +84,14 @@ public class Inventory : MonoBehaviour
     // ---------- adding items ----------
 
     /// <summary>Puts an item from the world into the inventory. Returns false if there is no room.</summary>
-    public bool AddItem(PickupItem item)
+    public bool AddItem(PickupItem item, bool showFullMessage = true)
     {
         Slot slot = FindStack(item);
         if (slot == null) slot = FindEmptySlot();
 
         if (slot == null)
         {
-            Debug.Log("Inventory is full");
+            if (showFullMessage) HudMessage.Show("Inventory full");
             return false;
         }
 
@@ -110,14 +110,29 @@ public class Inventory : MonoBehaviour
                 yield return item;
     }
 
+    /// <summary>How many items match (stacks count each item).</summary>
+    public int CountItems(System.Predicate<PickupItem> match)
+    {
+        int count = 0;
+        foreach (PickupItem item in AllItems()) if (item != null && match(item)) count++;
+        return count;
+    }
+
     /// <summary>Takes every item that matches out of the inventory and returns them (e.g. selling fish).</summary>
     public List<PickupItem> RemoveItems(System.Predicate<PickupItem> match)
+    {
+        return RemoveItems(match, int.MaxValue);
+    }
+
+    /// <summary>Takes at most max matching items out of the inventory and returns them (e.g. handing fish to an NPC).</summary>
+    public List<PickupItem> RemoveItems(System.Predicate<PickupItem> match, int max)
     {
         var removed = new List<PickupItem>();
         foreach (Slot slot in allSlots)
         {
             for (int i = slot.items.Count - 1; i >= 0; i--)
             {
+                if (removed.Count >= max) break;
                 PickupItem item = slot.items[i];
                 if (!match(item)) continue;
                 if (hand.Held == item) hand.Empty();
@@ -273,6 +288,7 @@ public class Inventory : MonoBehaviour
     }
 
     /// <summary>Drops everything in a slot on the ground in front of the player.</summary>
+    /// <summary>Drops one item of the slot (the top of a stack) in front of you.</summary>
     void DropToWorld(Slot slot)
     {
         Transform cam = hand.transform;
@@ -292,13 +308,10 @@ public class Inventory : MonoBehaviour
         if (Physics.Raycast(spot, Vector3.down, out hit, 20f, mask, QueryTriggerInteraction.Ignore))
             spot = hit.point;
 
-        for (int i = 0; i < slot.items.Count; i++)
-        {
-            PickupItem item = slot.items[i];
-            if (hand.Held == item) hand.Empty();
-            item.DropAt(spot + cam.right * 0.25f * i, forward); // side by side if there are more
-        }
-        slot.items.Clear();
+        PickupItem item = slot.items[slot.items.Count - 1];
+        if (hand.Held == item) hand.Empty();
+        slot.items.RemoveAt(slot.items.Count - 1);
+        item.DropAt(spot, forward);
         RefreshAll();
     }
 }

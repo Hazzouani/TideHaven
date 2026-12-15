@@ -20,10 +20,12 @@ MonoBehaviour:
   - description: Catch a Mackerel
     type: 1
     targetId: Mackerel
+    fishId: 
     requiredAmount: 1
-  - description: Bring it to Mina
-    type: 0
+  - description: Bring the Mackerel to Mina
+    type: 2
     targetId: mina
+    fishId: Mackerel
     requiredAmount: 1
   rewardCoins: 30
   rewardXp: 60

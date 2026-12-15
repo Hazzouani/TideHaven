@@ -34,6 +34,9 @@ public class Interactable : MonoBehaviour
     [Tooltip("Prompt text. {name} is replaced by npcName.")]
     public string promptFormat = "Press E to talk to {name}";
 
+    [Tooltip("How far away you can use this (m). 0 = the player's normal range. Boats use more, so you can board from a high jetty.")]
+    public float reach = 0f;
+
     [Tooltip("Called when the player presses E while looking at this object.")]
     public UnityEvent OnInteract = new UnityEvent();
 

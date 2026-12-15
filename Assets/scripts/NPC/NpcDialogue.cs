@@ -21,6 +21,9 @@ public class NpcDialogue : MonoBehaviour, IInteractHandler
     Interactable interactable;
     ITalkOverride[] overrides;
     bool greeted;
+
+    /// <summary>Has this NPC said its greeting yet?</summary>
+    public bool Greeted => greeted || lines == null || string.IsNullOrEmpty(lines.greeting);
     int next;
 
     void Awake()

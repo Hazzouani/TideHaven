@@ -26,6 +26,9 @@ public class QuestHUD : MonoBehaviour
 
     QuestProgress tracked;
 
+    /// <summary>The quest shown in the tracker (used by the compass).</summary>
+    public QuestProgress Tracked => tracked;
+
     void Start()
     {
         QuestManager manager = QuestManager.Instance;

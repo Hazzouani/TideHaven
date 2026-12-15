@@ -9,6 +9,8 @@ public class PlayerInteractor : MonoBehaviour
 {
     [Tooltip("How far away (metres) you can interact from.")]
     public float range = 3f;
+    [Tooltip("Longest reach any Interactable may ask for (Interactable.reach), e.g. boats next to a high jetty.")]
+    public float maxReach = 7f;
 
     [Tooltip("Layers the ray can hit. Exclude the player's own layer.")]
     public LayerMask mask = ~(1 << 2); // everything except Ignore Raycast
@@ -40,10 +42,12 @@ public class PlayerInteractor : MonoBehaviour
     Interactable FindTarget()
     {
         var ray = new Ray(transform.position, transform.forward);
-        if (Physics.Raycast(ray, out RaycastHit hit, range, mask, QueryTriggerInteraction.Ignore))
+        if (Physics.Raycast(ray, out RaycastHit hit, Mathf.Max(range, maxReach), mask, QueryTriggerInteraction.Ignore))
         {
             var it = hit.collider.GetComponentInParent<Interactable>();
-            return it != null && it.CanInteract ? it : null;
+            if (it == null || !it.CanInteract) return null;
+            float reach = it.reach > 0f ? it.reach : range;
+            return hit.distance <= reach ? it : null;
         }
         return null;
     }

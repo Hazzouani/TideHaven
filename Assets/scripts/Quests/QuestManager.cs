@@ -194,6 +194,42 @@ public class QuestManager : MonoBehaviour
         if (useSaveFile) Save();
     }
 
+    // ---------- Fish delivery (DeliverFish) ----------
+
+    /// <summary>The DeliverFish objectives this NPC is waiting for right now (quest + objective index).</summary>
+    public List<KeyValuePair<QuestProgress, int>> OpenDeliveries(string npcId)
+    {
+        var list = new List<KeyValuePair<QuestProgress, int>>();
+        foreach (QuestProgress quest in progress.Values)
+        {
+            if (quest.State != QuestState.Active) continue;
+            for (int i = 0; i < quest.Counts.Length; i++)
+            {
+                if (quest.IsObjectiveDone(i)) continue;
+                if (quest.Data.objectivesInOrder && i != quest.CurrentObjectiveIndex) continue;
+                QuestObjective objective = quest.Data.objectives[i];
+                if (objective.type == ObjectiveType.DeliverFish && MatchesTarget(objective.targetId, npcId))
+                    list.Add(new KeyValuePair<QuestProgress, int>(quest, i));
+            }
+        }
+        return list;
+    }
+
+    /// <summary>Counts handed-over fish for a DeliverFish objective (the caller already took them from the inventory).</summary>
+    public void AddDelivery(QuestProgress quest, int index, int amount)
+    {
+        if (quest == null || quest.State != QuestState.Active || amount <= 0) return;
+        quest.Counts[index] += amount;
+        ObjectiveProgressed?.Invoke(quest, index);
+        if (quest.IsObjectiveDone(index)) ObjectiveCompleted?.Invoke(quest, index);
+        TryComplete(quest);
+        QuestsChanged?.Invoke();
+        if (useSaveFile) Save();
+    }
+
+    /// <summary>Does this fish species count for a fishId? Empty fishId = every fish.</summary>
+    public static bool FishMatches(string fishId, string species) => MatchesTarget(fishId, species);
+
     static bool MatchesTarget(string wanted, string actual)
     {
         if (string.IsNullOrWhiteSpace(wanted)) return true; // leeg = alles telt

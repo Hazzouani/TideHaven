@@ -238,7 +238,7 @@ public class FishCatcher : MonoBehaviour
     {
         if (Inventory.instance == null || c.Species.model == null) return true;   // no inventory in this scene: nothing to do
         var item = FishItem.Create(c, transform.position + transform.forward * 0.8f);
-        if (Inventory.instance.AddItem(item)) return true;
+        if (Inventory.instance.AddItem(item, false)) return true;   // FishCatcher shows its own "swam away" text
         Destroy(item.gameObject);
         return false;
     }
