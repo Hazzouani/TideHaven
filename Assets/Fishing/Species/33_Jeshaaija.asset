@@ -15,5 +15,6 @@ MonoBehaviour:
   displayName: Jeshaaija
   rarity: 7
   model: {fileID: 919132149155446097, guid: 5a25146dd78584583aaeefa61f5130ac, type: 3}
+  icon: {fileID: 21300000, guid: 081ca207bb919450994aa29542b27985, type: 3}
   minWeightKg: 300
   maxWeightKg: 1000

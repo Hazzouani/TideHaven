@@ -15,5 +15,6 @@ MonoBehaviour:
   displayName: Ocean Sunfish
   rarity: 4
   model: {fileID: 919132149155446097, guid: ddfa662c8c9174a9eb916a564927243d, type: 3}
+  icon: {fileID: 21300000, guid: faef8a29f68cb4e5d96004f6d4ec9d63, type: 3}
   minWeightKg: 3
   maxWeightKg: 30

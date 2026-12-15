@@ -15,5 +15,6 @@ MonoBehaviour:
   displayName: Wrasse
   rarity: 2
   model: {fileID: 919132149155446097, guid: c739c99a296bb4e62a515457676e11e4, type: 3}
+  icon: {fileID: 21300000, guid: 673e68cb98b954e22bbf778fa3f2f5af, type: 3}
   minWeightKg: 0.5
   maxWeightKg: 6

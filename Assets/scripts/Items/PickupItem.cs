@@ -16,6 +16,8 @@ public class PickupItem : MonoBehaviour
     public Sprite icon;
     [Tooltip("Can more of these go in one slot? (fishing rods: no)")]
     public bool stackable = false;
+    [Tooltip("Q drops it in front of you instead of putting it back where it came from (e.g. caught fish).")]
+    public bool dropInsteadOfReturn = false;
 
     [Header("How it is held (relative to the camera)")]
     [Tooltip("Degrees the tip points up from straight ahead.")]

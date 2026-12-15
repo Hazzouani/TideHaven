@@ -15,5 +15,6 @@ MonoBehaviour:
   displayName: Barracuda
   rarity: 4
   model: {fileID: 919132149155446097, guid: 7ea26cab3774e47c5a72bc735e831f5e, type: 3}
+  icon: {fileID: 21300000, guid: 01efb8a7ae03a4fc6a329238d73b126b, type: 3}
   minWeightKg: 3
   maxWeightKg: 30

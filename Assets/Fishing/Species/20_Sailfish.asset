@@ -15,5 +15,6 @@ MonoBehaviour:
   displayName: Sailfish
   rarity: 5
   model: {fileID: 919132149155446097, guid: 5d671a8760d284ae2b60ae5dc6e7a191, type: 3}
+  icon: {fileID: 21300000, guid: 5bec68047cc0b437997b6a7f4d18768f, type: 3}
   minWeightKg: 10
   maxWeightKg: 80

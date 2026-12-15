@@ -397,6 +397,7 @@ public class Boat : MonoBehaviour, IInteractHandler, IInteractPrompt
         if (interactor != null) interactor.enabled = on;
         if (hand != null) hand.enabled = on;
         if (caster != null) caster.enabled = on;
+        if (Inventory.instance != null) Inventory.instance.enabled = on;   // no hotbar keys / Y while steering
     }
 
     // ------------------------------------------------------------ sailing

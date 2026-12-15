@@ -15,5 +15,6 @@ MonoBehaviour:
   displayName: Mustab
   rarity: 7
   model: {fileID: 919132149155446097, guid: 823baafe1ea464f6b8eaaea20acafb04, type: 3}
+  icon: {fileID: 21300000, guid: c42b298a79a7f471989f7eef8c7800d5, type: 3}
   minWeightKg: 300
   maxWeightKg: 1000

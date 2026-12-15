@@ -15,5 +15,6 @@ MonoBehaviour:
   displayName: Needlefish
   rarity: 4
   model: {fileID: 919132149155446097, guid: 019a634f2c5434f99a1a96929f19bc7e, type: 3}
+  icon: {fileID: 21300000, guid: 971fb23540bb94455bcada65edaa5b47, type: 3}
   minWeightKg: 3
   maxWeightKg: 30

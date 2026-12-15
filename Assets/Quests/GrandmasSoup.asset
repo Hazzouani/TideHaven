@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 838d7c62405a72544a7942e78c38f90b, type: 3}
+  m_Name: GrandmasSoup
+  m_EditorClassIdentifier: Assembly-CSharp::QuestData
+  questId: grandmas_soup
+  title: Grandma's Soup
+  description: Mina's grandma only makes her famous soup with mackerel. Catch one and bring it to Mina.
+  objectivesInOrder: 1
+  objectives:
+  - description: Catch a Mackerel
+    type: 1
+    targetId: Mackerel
+    requiredAmount: 1
+  - description: Bring it to Mina
+    type: 0
+    targetId: mina
+    requiredAmount: 1
+  rewardCoins: 30
+  rewardXp: 60
+  startAutomatically: 0

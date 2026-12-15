@@ -15,5 +15,6 @@ MonoBehaviour:
   displayName: Catfish
   rarity: 1
   model: {fileID: 919132149155446097, guid: 9e8ee2248b91542ffb49e20d0adf7bbb, type: 3}
+  icon: {fileID: 21300000, guid: 51216cc9202794a3e8270a1638ca73f1, type: 3}
   minWeightKg: 0.2
   maxWeightKg: 3

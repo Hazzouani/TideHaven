@@ -10,12 +10,14 @@ public class NpcDialogue : MonoBehaviour, IInteractHandler
     public NpcLines lines;
 
     Interactable interactable;
+    QuestGiver questGiver;
     bool greeted;
     int next;
 
     void Awake()
     {
         interactable = GetComponent<Interactable>();
+        questGiver = GetComponent<QuestGiver>();
     }
 
     void IInteractHandler.OnInteract()
@@ -34,7 +36,9 @@ public class NpcDialogue : MonoBehaviour, IInteractHandler
             return;
         }
 
-        string line = NextLine();
+        // A quest line (offer / reminder / thanks) goes before the normal lines.
+        string line = questGiver != null ? questGiver.OnTalk() : null;
+        if (string.IsNullOrEmpty(line)) line = NextLine();
         if (string.IsNullOrEmpty(line)) return;
         DialogueUI.Instance.Show(interactable.npcName, line, lines.nameColor, lines.voicePitch, transform);
     }

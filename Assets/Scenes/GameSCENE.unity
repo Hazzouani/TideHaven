@@ -2826,6 +2826,8 @@ MonoBehaviour:
   farWidthPerMetre: 0.0022
   bobHeight: 0.03
   bobSpeed: 2.2
+  bobberDip: 0
+  rodPull: 0
 --- !u!114 &330585550
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15172,7 +15174,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveSpeed: 7
-  groundDrag: 2
+  groundDrag: 4
   jumpForce: 5
   jumpCooldown: 0.25
   airMultiplier: 0.4

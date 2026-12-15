@@ -15,5 +15,6 @@ MonoBehaviour:
   displayName: Bendriss
   rarity: 7
   model: {fileID: 919132149155446097, guid: 70abf4ecc9220409cb9a8efedcc9a267, type: 3}
+  icon: {fileID: 21300000, guid: c3de223e7ea3c41b083b644f76e7f1bb, type: 3}
   minWeightKg: 300
   maxWeightKg: 1000

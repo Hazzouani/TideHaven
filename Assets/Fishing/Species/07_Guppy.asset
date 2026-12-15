@@ -15,5 +15,6 @@ MonoBehaviour:
   displayName: Guppy
   rarity: 1
   model: {fileID: 919132149155446097, guid: bf744ead790f34735b33bd68a4c19226, type: 3}
+  icon: {fileID: 21300000, guid: f46f916c13fd74a4e96f16716b9e5fb7, type: 3}
   minWeightKg: 0.2
   maxWeightKg: 3

@@ -57,6 +57,7 @@ public class FishCatcher : MonoBehaviour
     public float showLength = 0.9f;
     public float ultraMythicShowLength = 1.5f;
     public string escapedText = "It got away...";
+    public string inventoryFullText = "Inventory full - it swam away";
 
     public State Current { get; private set; } = State.Idle;
 
@@ -227,6 +228,19 @@ public class FishCatcher : MonoBehaviour
         Current = State.Showing;
         timer = showTime;
         if (FishCaught != null) FishCaught(lastCatch);
+        QuestEvents.ReportFishCaught(species.displayName);
+        if (!AddToInventory(lastCatch) && catchLabel != null)
+            catchLabel.text += "\n<size=24><color=#FF8A8A>" + inventoryFullText + "</color></size>";
+    }
+
+    /// <summary>Puts the fish in the inventory (if there is one). False if it's full.</summary>
+    bool AddToInventory(FishCatch c)
+    {
+        if (Inventory.instance == null || c.Species.model == null) return true;   // no inventory in this scene: nothing to do
+        var item = FishItem.Create(c, transform.position + transform.forward * 0.8f);
+        if (Inventory.instance.AddItem(item)) return true;
+        Destroy(item.gameObject);
+        return false;
     }
 
     void EndShow()

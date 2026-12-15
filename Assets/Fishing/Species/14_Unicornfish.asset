@@ -15,5 +15,6 @@ MonoBehaviour:
   displayName: Unicornfish
   rarity: 3
   model: {fileID: 919132149155446097, guid: ee80db827bf764517a6032669febfcb9, type: 3}
+  icon: {fileID: 21300000, guid: 79de4d15ba5ed41e6bea3b91cec52043, type: 3}
   minWeightKg: 1
   maxWeightKg: 12

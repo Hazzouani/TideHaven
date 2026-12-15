@@ -180,6 +180,26 @@ public class FishingCaster : MonoBehaviour
     }
 
     /// <summary>Reels the bobber back in.</summary>
+    /// <summary>
+    /// A swing of the physical rod (HengelController.onCast, power 0-100):
+    /// line in -> cast with that power; line out -> same as a click (hook a biting fish, otherwise reel in).
+    /// </summary>
+    public void SwingCast(int power)
+    {
+        if (!enabled || !HoldingRod()) return;
+        switch (Current)
+        {
+            case State.Idle:
+                BeginCharge();
+                Release(Mathf.Clamp01(power / 100f));
+                break;
+            case State.Landed:
+            case State.Flying:
+                if (clickOverride == null || !clickOverride()) StartReel();
+                break;
+        }
+    }
+
     public void StartReel()
     {
         if (bobber == null) { ResetLine(); return; }

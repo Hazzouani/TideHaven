@@ -70,9 +70,12 @@ public class Inventory : MonoBehaviour
     {
         if (Input.GetKeyDown(openKey)) SetOpen(!isOpen);
 
-        if (Input.GetKeyDown(KeyCode.Alpha1)) Select(0);
-        if (Input.GetKeyDown(KeyCode.Alpha2)) Select(1);
-        if (Input.GetKeyDown(KeyCode.Alpha3)) Select(2);
+        if (!HengelController.CastThisFrame)   // 1-3 from the physical rod are a cast, not a hotbar switch
+        {
+            if (Input.GetKeyDown(KeyCode.Alpha1)) Select(0);
+            if (Input.GetKeyDown(KeyCode.Alpha2)) Select(1);
+            if (Input.GetKeyDown(KeyCode.Alpha3)) Select(2);
+        }
 
         if (!isOpen && Input.GetKeyDown(putBackKey)) PutBackSelected();
     }
@@ -134,6 +137,9 @@ public class Inventory : MonoBehaviour
     {
         Slot slot = hotbarSlots[selected];
         if (slot.IsEmpty()) return;
+
+        // things that have no place to go back to (caught fish): drop them in front of you
+        if (slot.GetItem().dropInsteadOfReturn) { DropToWorld(slot); return; }
 
         foreach (PickupItem item in slot.items)
         {

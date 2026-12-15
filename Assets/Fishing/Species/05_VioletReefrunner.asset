@@ -15,5 +15,6 @@ MonoBehaviour:
   displayName: Violet Reefrunner
   rarity: 6
   model: {fileID: 919132149155446097, guid: 9203aa27eab24431f9a41055f6ee6df1, type: 3}
+  icon: {fileID: 21300000, guid: a0eb05c6553484d3587ed9a223f2e07e, type: 3}
   minWeightKg: 30
   maxWeightKg: 150

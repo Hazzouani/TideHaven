@@ -15,5 +15,6 @@ MonoBehaviour:
   displayName: Crimson Glider
   rarity: 6
   model: {fileID: 919132149155446097, guid: dcd42545b6dfe4c44a8cb7bc3d805301, type: 3}
+  icon: {fileID: 21300000, guid: 59e33c8e547d4428cb8980ef68b88031, type: 3}
   minWeightKg: 30
   maxWeightKg: 150

@@ -15,5 +15,6 @@ MonoBehaviour:
   displayName: Angelfish
   rarity: 2
   model: {fileID: 919132149155446097, guid: 539e73dc113fd49139291bf402391bef, type: 3}
+  icon: {fileID: 21300000, guid: 55d11ca422855490c8e1e002867deaa5, type: 3}
   minWeightKg: 0.5
   maxWeightKg: 6

@@ -15,5 +15,6 @@ MonoBehaviour:
   displayName: Emerald Dart
   rarity: 5
   model: {fileID: 919132149155446097, guid: 1cec0ccc040dc4f52a0e71a725809c44, type: 3}
+  icon: {fileID: 21300000, guid: cf9dc5eec5a314c488778ef9eeb4912e, type: 3}
   minWeightKg: 10
   maxWeightKg: 80
