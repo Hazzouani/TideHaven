@@ -41,7 +41,10 @@ public class PlayerInteractor : MonoBehaviour
     {
         var ray = new Ray(transform.position, transform.forward);
         if (Physics.Raycast(ray, out RaycastHit hit, range, mask, QueryTriggerInteraction.Ignore))
-            return hit.collider.GetComponentInParent<Interactable>();
+        {
+            var it = hit.collider.GetComponentInParent<Interactable>();
+            return it != null && it.CanInteract ? it : null;
+        }
         return null;
     }
 

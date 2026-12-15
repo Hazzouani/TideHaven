@@ -4730,6 +4730,8 @@ MonoBehaviour:
   farWidthPerMetre: 0.0022
   bobHeight: 0.03
   bobSpeed: 2.2
+  bobberDip: 0
+  rodPull: 0
 --- !u!114 &933111885
 MonoBehaviour:
   m_ObjectHideFlags: 0

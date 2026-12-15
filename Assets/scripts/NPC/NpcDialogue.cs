@@ -5,7 +5,7 @@ using UnityEngine;
 /// Pressing E while the text is still typing finishes it right away.
 /// </summary>
 [RequireComponent(typeof(Interactable))]
-public class NpcDialogue : MonoBehaviour
+public class NpcDialogue : MonoBehaviour, IInteractHandler
 {
     public NpcLines lines;
 
@@ -16,12 +16,11 @@ public class NpcDialogue : MonoBehaviour
     void Awake()
     {
         interactable = GetComponent<Interactable>();
-        interactable.OnInteract.AddListener(Talk);
     }
 
-    void OnDestroy()
+    void IInteractHandler.OnInteract()
     {
-        if (interactable != null) interactable.OnInteract.RemoveListener(Talk);
+        Talk();
     }
 
     public void Talk()
