@@ -49,7 +49,7 @@ public class RodAnimator : MonoBehaviour
 
         if (castWithLeftClick && Input.GetMouseButtonDown(0)) Cast();
 
-        if (debugKeys)
+        if (debugKeys && !HengelController.CastThisFrame)
         {
             if (Input.GetKeyDown(KeyCode.Alpha1)) Cast();
             if (Input.GetKeyDown(KeyCode.Alpha2)) Bite();

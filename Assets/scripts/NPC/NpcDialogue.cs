@@ -1,27 +1,40 @@
 using UnityEngine;
 
 /// <summary>
+/// Something on an NPC that can say something else than the normal lines (a quest, selling fish...).
+/// Return null to let the next one (or the normal lines) talk.
+/// </summary>
+public interface ITalkOverride
+{
+    string OnTalk();
+}
+
+/// <summary>
 /// Put this next to an Interactable. Pressing E shows the NPC's next line in the DialogueUI.
 /// Pressing E while the text is still typing finishes it right away.
 /// </summary>
 [RequireComponent(typeof(Interactable))]
-public class NpcDialogue : MonoBehaviour
+public class NpcDialogue : MonoBehaviour, IInteractHandler
 {
     public NpcLines lines;
 
     Interactable interactable;
+    ITalkOverride[] overrides;
     bool greeted;
+
+    /// <summary>Has this NPC said its greeting yet?</summary>
+    public bool Greeted => greeted || lines == null || string.IsNullOrEmpty(lines.greeting);
     int next;
 
     void Awake()
     {
         interactable = GetComponent<Interactable>();
-        interactable.OnInteract.AddListener(Talk);
+        overrides = GetComponents<ITalkOverride>();
     }
 
-    void OnDestroy()
+    void IInteractHandler.OnInteract()
     {
-        if (interactable != null) interactable.OnInteract.RemoveListener(Talk);
+        Talk();
     }
 
     public void Talk()
@@ -35,7 +48,14 @@ public class NpcDialogue : MonoBehaviour
             return;
         }
 
-        string line = NextLine();
+        // A special line (quest offer / thanks, selling fish to Bo...) goes before the normal lines.
+        string line = null;
+        foreach (ITalkOverride o in overrides)
+        {
+            line = o.OnTalk();
+            if (!string.IsNullOrEmpty(line)) break;
+        }
+        if (string.IsNullOrEmpty(line)) line = NextLine();
         if (string.IsNullOrEmpty(line)) return;
         DialogueUI.Instance.Show(interactable.npcName, line, lines.nameColor, lines.voicePitch, transform);
     }
