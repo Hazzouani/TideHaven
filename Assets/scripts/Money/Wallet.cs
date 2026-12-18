@@ -115,6 +115,7 @@ public class Wallet : MonoBehaviour
             Destroy(item.gameObject);
         }
         AddCoins(total);
+        SoundManager.Play(total > 0 ? SfxId.Coins : SfxId.Thud);
         return total;
     }
 
@@ -138,6 +139,7 @@ public class Wallet : MonoBehaviour
         if (coins < price) return false;
         coins -= price;
         UpdateUI();
+        SoundManager.Play(SfxId.Buy, 1f, 0f);
         return true;
     }
 

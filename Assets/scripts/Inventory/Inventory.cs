@@ -84,6 +84,8 @@ public class Inventory : MonoBehaviour
     // ---------- adding items ----------
 
     /// <summary>Puts an item from the world into the inventory. Returns false if there is no room.</summary>
+    /// <param name="showFullMessage">The player picked this up himself: show "Inventory full" / play the pickup sound.
+    /// False for caught fish (FishCatcher has its own text and sound).</param>
     public bool AddItem(PickupItem item, bool showFullMessage = true)
     {
         Slot slot = FindStack(item);
@@ -91,13 +93,14 @@ public class Inventory : MonoBehaviour
 
         if (slot == null)
         {
-            if (showFullMessage) HudMessage.Show("Inventory full");
+            if (showFullMessage) { HudMessage.Show("Inventory full"); SoundManager.Play(SfxId.Error); }
             return false;
         }
 
         slot.items.Add(item);
         item.Hide();
         RefreshAll();
+        if (showFullMessage) SoundManager.Play(SfxId.Pickup);
         return true;
     }
 
@@ -172,6 +175,7 @@ public class Inventory : MonoBehaviour
     void Select(int index)
     {
         if (index >= hotbarSlots.Length) return;
+        if (index != selected) SoundManager.Play(SfxId.Select);
         selected = index;
         RefreshAll();
     }
@@ -213,6 +217,7 @@ public class Inventory : MonoBehaviour
 
     void SetOpen(bool open)
     {
+        if (open != isOpen) SoundManager.Play(open ? SfxId.InventoryOpen : SfxId.InventoryClose);
         isOpen = open;
         inventoryPanel.SetActive(open);
 
@@ -312,6 +317,7 @@ public class Inventory : MonoBehaviour
         if (hand.Held == item) hand.Empty();
         slot.items.RemoveAt(slot.items.Count - 1);
         item.DropAt(spot, forward);
+        SoundManager.Play(SfxId.Drop);
         RefreshAll();
     }
 }

@@ -24,5 +24,6 @@ public class ShopItem : MonoBehaviour
     {
         if (owned || Wallet.instance == null) return;
         if (Wallet.instance.Spend(price)) owned = true;
+        else SoundManager.Play(SfxId.Error);   // not enough coins
     }
 }

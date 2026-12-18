@@ -4257,6 +4257,7 @@ GameObject:
   - component: {fileID: 330585550}
   - component: {fileID: 330585549}
   - component: {fileID: 330585552}
+  - component: {fileID: 330585553}
   m_Layer: 2
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -4503,6 +4504,21 @@ MonoBehaviour:
   ultraMythicShowLength: 1.5
   escapedText: It got away...
   inventoryFullText: Inventory full - it swam away
+--- !u!114 &330585553
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 330585543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00619bbd97f6a471c89b0dc8d69e5893, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FishingSounds
+  caster: {fileID: 330585549}
+  catcher: {fileID: 330585552}
+  reelTickEvery: 0.07
 --- !u!1 &332251478
 GameObject:
   m_ObjectHideFlags: 0
@@ -8228,6 +8244,7 @@ GameObject:
   - component: {fileID: 617213345}
   - component: {fileID: 617213344}
   - component: {fileID: 617213343}
+  - component: {fileID: 617213349}
   m_Layer: 0
   m_Name: Offshore Fishing Boat
   m_TagString: Untagged
@@ -8397,6 +8414,25 @@ Transform:
   - {fileID: 8244509}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &617213349
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 617213342}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c0a869cfd3ef4d5a9cffc986d831dcd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BoatSound
+  kind: 1
+  idleVolume: 0.25
+  fullVolume: 0.7
+  idlePitch: 0.75
+  fullPitch: 1.45
+  fastStroke: 0.9
+  slowStroke: 1.6
 --- !u!1 &625006189
 GameObject:
   m_ObjectHideFlags: 0
@@ -8857,6 +8893,7 @@ GameObject:
   - component: {fileID: 638200467}
   - component: {fileID: 638200466}
   - component: {fileID: 638200465}
+  - component: {fileID: 638200471}
   m_Layer: 0
   m_Name: Harbor Tug
   m_TagString: Untagged
@@ -9026,6 +9063,25 @@ Transform:
   - {fileID: 935554608}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &638200471
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 638200464}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c0a869cfd3ef4d5a9cffc986d831dcd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BoatSound
+  kind: 1
+  idleVolume: 0.25
+  fullVolume: 0.7
+  idlePitch: 0.75
+  fullPitch: 1.45
+  fastStroke: 0.9
+  slowStroke: 1.6
 --- !u!1 &640680973
 GameObject:
   m_ObjectHideFlags: 0
@@ -16513,6 +16569,54 @@ Transform:
   m_Children: []
   m_Father: {fileID: 355371813}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1128228341
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1128228343}
+  - component: {fileID: 1128228342}
+  m_Layer: 0
+  m_Name: SoundManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1128228342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1128228341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13eca26f2622f4eecbf18793656b05e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundManager
+  masterVolume: 0.8
+  slots: []
+  playSea: 1
+  seaVolume: 0.22
+--- !u!4 &1128228343
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1128228341}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1134417257
 GameObject:
   m_ObjectHideFlags: 0
@@ -22430,6 +22534,7 @@ GameObject:
   - component: {fileID: 1802810115}
   - component: {fileID: 1802810114}
   - component: {fileID: 1802810113}
+  - component: {fileID: 1802810118}
   m_Layer: 0
   m_Name: Cedar Rowboat
   m_TagString: Untagged
@@ -22585,6 +22690,25 @@ Transform:
   - {fileID: 494174582}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1802810118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1802810112}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c0a869cfd3ef4d5a9cffc986d831dcd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BoatSound
+  kind: 0
+  idleVolume: 0.25
+  fullVolume: 0.7
+  idlePitch: 0.75
+  fullPitch: 1.45
+  fastStroke: 0.9
+  slowStroke: 1.6
 --- !u!1 &1811003930
 GameObject:
   m_ObjectHideFlags: 0
@@ -24509,6 +24633,7 @@ GameObject:
   - component: {fileID: 2019930841}
   - component: {fileID: 2019930845}
   - component: {fileID: 2019930846}
+  - component: {fileID: 2019930847}
   m_Layer: 2
   m_Name: Player
   m_TagString: Untagged
@@ -24663,6 +24788,31 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &2019930847
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2019930840}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bded4621a73834410ac291eefe92f572, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Footsteps
+  stepDistance: 1.9
+  minSpeed: 1
+  woodWords:
+  - dck
+  - dock
+  - pier
+  - bridge
+  - plank
+  - wood
+  - boat
+  - hull
+  - deck
+  - jetty
 --- !u!1 &2035088923
 GameObject:
   m_ObjectHideFlags: 0
@@ -25781,3 +25931,4 @@ SceneRoots:
   - {fileID: 638200470}
   - {fileID: 617213348}
   - {fileID: 1725951040}
+  - {fileID: 1128228343}

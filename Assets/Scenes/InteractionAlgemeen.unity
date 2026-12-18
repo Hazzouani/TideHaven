@@ -813,6 +813,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
   npcName: ULTRAMYTHICCATCHER
   promptFormat: Press E to pick up {name}
+  reach: 0
   OnInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -947,6 +948,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
   npcName: Fishing Rod (Tier 5)
   promptFormat: Press E to pick up {name}
+  reach: 0
   OnInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -1188,6 +1190,7 @@ GameObject:
   - component: {fileID: 236527667}
   - component: {fileID: 236527668}
   - component: {fileID: 236527669}
+  - component: {fileID: 236527670}
   m_Layer: 2
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1327,6 +1330,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractor
   range: 3
+  maxReach: 7
   mask:
     serializedVersion: 2
     m_Bits: 4294967291
@@ -1433,6 +1437,21 @@ MonoBehaviour:
   ultraMythicShowLength: 1.5
   escapedText: It got away...
   inventoryFullText: Inventory full - it swam away
+--- !u!114 &236527670
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 236527659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00619bbd97f6a471c89b0dc8d69e5893, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FishingSounds
+  caster: {fileID: 236527667}
+  catcher: {fileID: 236527669}
+  reelTickEvery: 0.07
 --- !u!1 &250119307
 GameObject:
   m_ObjectHideFlags: 0
@@ -2007,6 +2026,7 @@ MonoBehaviour:
   visibleAngle: 180
   letterY: 11
   markerY: -12
+  edgeInset: 16
   letterColor: {r: 0.95686275, g: 0.9137255, b: 0.827451, a: 1}
   tickColor: {r: 0.95686275, g: 0.9137255, b: 0.827451, a: 0.5019608}
   questColor: {r: 0.9098039, g: 0.7058824, b: 0.2901961, a: 1}
@@ -2169,6 +2189,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
   npcName: Fishing Rod (Tier 3)
   promptFormat: Press E to pick up {name}
+  reach: 0
   OnInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -5189,6 +5210,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
   npcName: Rafi
   promptFormat: Press E to talk to {name}
+  reach: 0
   OnInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -5296,6 +5318,7 @@ GameObject:
   - component: {fileID: 948395239}
   - component: {fileID: 948395238}
   - component: {fileID: 948395244}
+  - component: {fileID: 948395245}
   m_Layer: 0
   m_Name: Offshore Fishing Boat
   m_TagString: Untagged
@@ -5381,6 +5404,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
   npcName: Offshore Fishing Boat
   promptFormat: Press E to board the {name}
+  reach: 0
   OnInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -5464,6 +5488,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopItem
   price: 20000
   owned: 0
+--- !u!114 &948395245
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 948395237}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c0a869cfd3ef4d5a9cffc986d831dcd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BoatSound
+  kind: 1
+  idleVolume: 0.25
+  fullVolume: 0.7
+  idlePitch: 0.75
+  fullPitch: 1.45
+  fastStroke: 0.9
+  slowStroke: 1.6
 --- !u!1001 &955834811
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5609,6 +5652,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
   npcName: Fishing Rod (Tier 4)
   promptFormat: Press E to pick up {name}
+  reach: 0
   OnInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -5888,6 +5932,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
   npcName: Ada
   promptFormat: Press E to talk to {name}
+  reach: 0
   OnInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -6260,6 +6305,54 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1018635106}
   m_CullTransparentMesh: 1
+--- !u!1 &1038241668
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1038241670}
+  - component: {fileID: 1038241669}
+  m_Layer: 0
+  m_Name: SoundManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1038241669
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1038241668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13eca26f2622f4eecbf18793656b05e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoundManager
+  masterVolume: 0.8
+  slots: []
+  playSea: 1
+  seaVolume: 0.22
+--- !u!4 &1038241670
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1038241668}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1041439260
 GameObject:
   m_ObjectHideFlags: 0
@@ -7497,6 +7590,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
   npcName: Fishing Rod (Tier 2)
   promptFormat: Press E to pick up {name}
+  reach: 0
   OnInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -7788,6 +7882,7 @@ GameObject:
   - component: {fileID: 1275606828}
   - component: {fileID: 1275606827}
   - component: {fileID: 1275606833}
+  - component: {fileID: 1275606834}
   m_Layer: 0
   m_Name: Harbor Tug
   m_TagString: Untagged
@@ -7873,6 +7968,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
   npcName: Harbor Tug
   promptFormat: Press E to board the {name}
+  reach: 0
   OnInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -7956,6 +8052,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ShopItem
   price: 6000
   owned: 0
+--- !u!114 &1275606834
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1275606826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c0a869cfd3ef4d5a9cffc986d831dcd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BoatSound
+  kind: 1
+  idleVolume: 0.25
+  fullVolume: 0.7
+  idlePitch: 0.75
+  fullPitch: 1.45
+  fastStroke: 0.9
+  slowStroke: 1.6
 --- !u!1 &1278941100
 GameObject:
   m_ObjectHideFlags: 0
@@ -8363,6 +8478,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
   npcName: Fishing Rod (Tier 1)
   promptFormat: Press E to pick up {name}
+  reach: 0
   OnInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -9052,6 +9168,7 @@ GameObject:
   - component: {fileID: 1465606398}
   - component: {fileID: 1465606403}
   - component: {fileID: 1465606402}
+  - component: {fileID: 1465606404}
   m_Layer: 2
   m_Name: Player
   m_TagString: Untagged
@@ -9206,6 +9323,31 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 112
   m_CollisionDetection: 1
+--- !u!114 &1465606404
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1465606395}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bded4621a73834410ac291eefe92f572, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Footsteps
+  stepDistance: 1.9
+  minSpeed: 1
+  woodWords:
+  - dck
+  - dock
+  - pier
+  - bridge
+  - plank
+  - wood
+  - boat
+  - hull
+  - deck
+  - jetty
 --- !u!1001 &1466307189
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9371,6 +9513,7 @@ GameObject:
   - component: {fileID: 1490321382}
   - component: {fileID: 1490321381}
   - component: {fileID: 1490321380}
+  - component: {fileID: 1490321386}
   m_Layer: 0
   m_Name: Cedar Rowboat
   m_TagString: Untagged
@@ -9456,6 +9599,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
   npcName: Cedar Rowboat
   promptFormat: Press E to board the {name}
+  reach: 0
   OnInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -9525,6 +9669,25 @@ Transform:
   - {fileID: 1279284520}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1490321386
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1490321379}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c0a869cfd3ef4d5a9cffc986d831dcd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BoatSound
+  kind: 0
+  idleVolume: 0.25
+  fullVolume: 0.7
+  idlePitch: 0.75
+  fullPitch: 1.45
+  fastStroke: 0.9
+  slowStroke: 1.6
 --- !u!1001 &1499142861
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10125,6 +10288,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
   npcName: Fishing Rod (Tier 7)
   promptFormat: Press E to pick up {name}
+  reach: 0
   OnInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -10535,6 +10699,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
   npcName: Inez
   promptFormat: Press E to talk to {name}
+  reach: 0
   OnInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -10885,6 +11050,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
   npcName: Bo
   promptFormat: Press E to talk to {name}
+  reach: 0
   OnInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -11589,6 +11755,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
   npcName: Mina
   promptFormat: Press E to talk to {name}
+  reach: 0
   OnInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -13009,6 +13176,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
   npcName: Fishing Rod (Tier 6)
   promptFormat: Press E to pick up {name}
+  reach: 0
   OnInteract:
     m_PersistentCalls:
       m_Calls: []
@@ -20243,3 +20411,4 @@ SceneRoots:
   - {fileID: 850914009}
   - {fileID: 2005834931}
   - {fileID: 1411435837}
+  - {fileID: 1038241670}
